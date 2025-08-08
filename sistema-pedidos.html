@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Gerenciamento de Pedidos</title>
+    
+    <!-- PWA Meta Tags -->
+    <meta name="theme-color" content="#3B82F6">
+    <meta name="description" content="Sistema completo para gerenciamento de pedidos com controle de produção e pagamentos">
+    <link rel="manifest" href="data:application/json;base64,ewogICJuYW1lIjogIlNpc3RlbWEgZGUgR2VyZW5jaWFtZW50byBkZSBQZWRpZG9zIiwKICAic2hvcnRfbmFtZSI6ICJTaXN0ZW1hIFBlZGlkb3MiLAogICJkZXNjcmlwdGlvbiI6ICJTaXN0ZW1hIGNvbXBsZXRvIHBhcmEgZ2VyZW5jaWFtZW50byBkZSBwZWRpZG9zIiwKICAic3RhcnRfdXJsIjogIi8iLAogICJkaXNwbGF5IjogInN0YW5kYWxvbmUiLAogICJ0aGVtZV9jb2xvciI6ICIjM0I4MkY2IiwKICAiYmFja2dyb3VuZF9jb2xvciI6ICIjRkFGQUZBIiwKICAib3JpZW50YXRpb24iOiAiYW55IiwKICAiaWNvbnMiOiBbCiAgICB7CiAgICAgICJzcmMiOiAiZGF0YTppbWFnZS9zdmcreG1sO2Jhc2U2NCxQSE4yWnlCNGJXeHVjejBpYUhSMGNEb3ZMM2QzZHk1M00zVnViM0puTHpJd01EQXZjM1puSWlCM2FXUjBhRDBpTWpRaUlHaGxhV2RvZEQwaU1qUWlJSFpwWlhkQ2IzZzlJakFnTUNBeU5DQXlOQ0krUEdkcGNtTnNaU0JqZUQwaU1USWlJR041UFNJeE1pSWdjajBpT1NJZ1ptbHNiRDBpSTBOQ1JERXhNeUl2UGp4d1lYUm9JR1E5SWsweE1pQXpJRVE0SUFWRE9DQTJMakF4SUV3NExqQTJJREZETnk0ek16Z2dNUzR3T0RNZ05pNDBNQ0FnVEdZbmFHRnVaR3hsS1RJd01EcEhMelFnVGpNZ01YaEVNVGNnTmpWc01UTWdNVEJ6TVRBdE5TNHlOaTQyT1ROdE9DNHlNeUF6TGpnMExUY3VOalV0TGpNaGNtZGhjMjh6SUdZbE16SlNOVFJpTlRVME5VWWlMMjQwSWc9PSIsCiAgICAgICJzaXplcyI6ICIyNHgyNCIsCiAgICAgICJ0eXBlIjogImltYWdlL3N2Zyt4bWwiCiAgICB9LAogICAgewogICAgICAic3JjIjogImRhdGE6aW1hZ2Uvc3ZnK3htbDtiYXNlNjQsUEhOMlp5QjRiV3h1Y3owaWFIUjBjRG92TDNkM2R5NTNNM1Z1YjNKbkx6SXdNREF2YzNabklpQjNhV1IwYUQwaU1USTRJaUJvWldsbmFIUTlJakV5T0NJZ2RtbGxkMEp2ZUQwaU1DQXdJREV5T0NBeE1qZ2lQangwWlhoMElIZ2hXaVVsUWlJZ1ptbHNiRDBpSTBOQ1JERXhNeUlnWm05dWRDMXphWHBsUFNJek5pSWdaWGcxZkNBcE1EQXhhaXdsSkVOQlFpdHVibTluQjJWam5abTQzVGlBZWlCRGM3NVNtVmRXU0U0ZzliUXU5b0paUnJhRGZsS0pTRk1VdUI1b2tPVEJaL3dJOUVzRjdXcSs1TnZiUWJCdVJabUpYOVN5SmljUWZBby9mcjFOa1FGWFNrSXZvRCIsCiAgICAgICJzaXplcyI6ICIxMjh4MTI4IiwKICAgICAgInR5cGUiOiAiaW1hZ2Uvc3ZnK3htbCIKICAgIH0sCiAgICB7CiAgICAgICJzcmMiOiAiZGF0YTppbWFnZS9zdmcreG1sO2Jhc2U2NCxQSE4yWnlCNGJXeHVjejBpYUhSMGNEb3ZMM2QzZHk1M00zVnViM0puTHpJd01EQXZjM1puSWlCM2FXUjBhRDBpTlRFeUlpQm9aV2xuYUhROUlqVXhNaUlnZG1sbGQwSnZlRDBpTUNBd0lEVXhNaUExTVRJaVBqeHVZVzFsUGp4d1lYUm9JR1E5SWsweU5UWWdNVEF6UkRFeE56UnROakJrTnlBeUlGUXhOakkzZWpBZ09HaDRhMUl2VGxvaDJlNWIzeEl1a0c4V2F0MTJYZ29aRm9hQU5PSjY4cG93dnE4cER0bnRIeVR6QzVBRERXNXZKRUFsN0tNaUI5TmNtU3RpR2hqVGlldkthTUw2dkt6NTZXYmhEa1JZU0JWZStsa3FtdjMxRTM5ckVUb3NqY0dNVmIxazlBZGFmZ0lDWW1ackVWd1pVSWZvNWpQRyt3UCIsCiAgICAgICJzaXplcyI6ICI1MTJ4NTEyIiwKICAgICAgInR5cGUiOiAiaW1hZ2Uvc3ZnK3htbCIKICAgIH0KICBdCn0=">
+    
+    <!-- Apple Touch Icons -->
+    <link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxODAiIGhlaWdodD0iMTgwIiB2aWV3Qm94PSIwIDAgMTgwIDE4MCI+PG5hbWU+PGNpcmNsZSBjeD0iOTAiIGN5PSI5MCIgcj0iODAiIGZpbGw9IiMzQjgyRjYiLz48dGV4dCB4PSI5MCIgeT0iMTAwIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iNDAiIGZpbGw9IndoaXRlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5TUDwvdGV4dD48L3N2Zz4=">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    
+    <style>
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #888;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
+        
+        /* Loading animation */
+        .loading {
+            animation: pulse 2s infinite;
+        }
+        
+        /* Print styles */
+        @media print {
+            .no-print {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="app">
+        <div class="min-h-screen bg-gray-50 flex items-center justify-center">
+            <div class="loading text-center">
+                <div class="w-16 h-16 border-4 border-blue-200 border-t-blue-600 rounded-full animate-spin mx-auto mb-4"></div>
+                <p class="text-gray-600">Carregando Sistema de Pedidos...</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Service Worker Registration
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                const swCode = `
+                    const CACHE_NAME = 'sistema-pedidos-v1';
+                    const urlsToCache = ['/'];
+                    
+                    self.addEventListener('install', event => {
+                        event.waitUntil(
+                            caches.open(CACHE_NAME)
+                                .then(cache => cache.addAll(urlsToCache))
+                        );
+                    });
+                    
+                    self.addEventListener('fetch', event => {
+                        event.respondWith(
+                            caches.match(event.request)
+                                .then(response => {
+                                    if (response) return response;
+                                    return fetch(event.request);
+                                })
+                        );
+                    });
+                `;
+                
+                const blob = new Blob([swCode], { type: 'application/javascript' });
+                const swUrl = URL.createObjectURL(blob);
+                
+                navigator.serviceWorker.register(swUrl)
+                    .then(registration => console.log('SW registered'))
+                    .catch(error => console.log('SW registration failed'));
+            });
+        }
+
+        // Sistema de Gerenciamento de Pedidos
+        class SistemaPedidos {
+            constructor() {
+                this.pedidos = [];
+                this.clientes = [];
+                this.mostrarFormulario = false;
+                this.mostrarRelatorio = false;
+                this.filtro = '';
+                this.mesRelatorio = new Date().toISOString().slice(0, 7);
+                this.novoPedido = this.resetNovoPedido();
+                
+                this.init();
+            }
+
+            init() {
+                this.carregarDados();
+                this.render();
+                this.setupEventListeners();
+            }
+
+            resetNovoPedido() {
+                return {
+                    clienteNome: '',
+                    clienteTelefone: '',
+                    itens: [{
+                        produto: '',
+                        quantidade: 1,
+                        valorUnitario: '',
+                        categoria: 'Papelaria'
+                    }],
+                    origem: 'WhatsApp',
+                    emProducao: true,
+                    trabalhosProntos: false,
+                    produtoRetirado: false,
+                    produtoPago: false,
+                    valorPago: '',
+                    dataPedido: new Date().toISOString().slice(0, 10)
+                };
+            }
+
+            carregarDados() {
+                const dadosSalvos = localStorage.getItem('sistemaPedidos');
+                if (dadosSalvos) {
+                    const dados = JSON.parse(dadosSalvos);
+                    this.pedidos = dados.pedidos || [];
+                    this.clientes = dados.clientes || [];
+                }
+            }
+
+            salvarDados() {
+                const dados = {
+                    pedidos: this.pedidos,
+                    clientes: this.clientes,
+                    dataBackup: new Date().toISOString()
+                };
+                localStorage.setItem('sistemaPedidos', JSON.stringify(dados));
+            }
+
+            formatarValor(valor) {
+                if (!valor) return '';
+                const num = parseFloat(valor.toString().replace(',', '.'));
+                return isNaN(num) ? '' : num.toFixed(2).replace('.', ',');
+            }
+
+            calcularValorTotal(itens) {
+                if (!itens || !Array.isArray(itens)) return 0;
+                return itens.reduce((total, item) => {
+                    if (!item) return total;
+                    const unitario = parseFloat((item.valorUnitario || '0').toString().replace(',', '.')) || 0;
+                    const quantidade = parseInt(item.quantidade || 0) || 0;
+                    return total + (unitario * quantidade);
+                }, 0);
+            }
+
+            adicionarItem() {
+                this.novoPedido.itens.push({
+                    produto: '',
+                    quantidade: 1,
+                    valorUnitario: '',
+                    categoria: 'Papelaria'
+                });
+                this.render();
+            }
+
+            removerItem(index) {
+                if (this.novoPedido.itens.length > 1) {
+                    this.novoPedido.itens.splice(index, 1);
+                    this.render();
+                }
+            }
+
+            atualizarItem(index, campo, valor) {
+                this.novoPedido.itens[index][campo] = valor;
+                this.render();
+            }
+
+            salvarPedido() {
+                if (!this.novoPedido.clienteNome || !this.novoPedido.clienteTelefone) {
+                    alert('Nome e telefone do cliente são obrigatórios!');
+                    return;
+                }
+
+                if (this.novoPedido.itens.some(item => !item.produto || !item.valorUnitario)) {
+                    alert('Todos os itens devem ter produto e valor unitário!');
+                    return;
+                }
+
+                const id = Date.now().toString();
+                const valorTotal = this.calcularValorTotal(this.novoPedido.itens);
+                const valorPagoNum = this.novoPedido.valorPago ? parseFloat(this.novoPedido.valorPago.toString().replace(',', '.')) : 0;
+                
+                const pedido = {
+                    ...this.novoPedido,
+                    id,
+                    valorTotal,
+                    valorPago: valorPagoNum
+                };
+
+                this.pedidos.push(pedido);
+
+                // Atualizar lista de clientes
+                const clienteExiste = this.clientes.find(c => c.telefone === this.novoPedido.clienteTelefone);
+                if (!clienteExiste) {
+                    this.clientes.push({
+                        nome: this.novoPedido.clienteNome,
+                        telefone: this.novoPedido.clienteTelefone
+                    });
+                }
+
+                this.salvarDados();
+                this.novoPedido = this.resetNovoPedido();
+                this.mostrarFormulario = false;
+                alert('Pedido salvo com sucesso!');
+                this.render();
+            }
+
+            excluirPedido(id) {
+                if (confirm('Tem certeza que deseja excluir este pedido?')) {
+                    this.pedidos = this.pedidos.filter(p => p.id !== id);
+                    this.salvarDados();
+                    this.render();
+                }
+            }
+
+            atualizarStatus(id, campo, valor) {
+                this.pedidos = this.pedidos.map(p => {
+                    if (p.id === id) {
+                        const pedidoAtualizado = { ...p, [campo]: valor };
+                        
+                        if (campo === 'produtoPago' && valor === true) {
+                            pedidoAtualizado.valorPago = pedidoAtualizado.valorTotal || 0;
+                        }
+                        
+                        return pedidoAtualizado;
+                    }
+                    return p;
+                });
+                this.salvarDados();
+                this.render();
+            }
+
+            fazerBackup() {
+                const dados = {
+                    pedidos: this.pedidos,
+                    clientes: this.clientes,
+                    dataBackup: new Date().toISOString()
+                };
+                const blob = new Blob([JSON.stringify(dados, null, 2)], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `backup_pedidos_${new Date().toISOString().slice(0, 10)}.json`;
+                a.click();
+                URL.revokeObjectURL(url);
+            }
+
+            restaurarBackup(file) {
+                if (!file) return;
+
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    try {
+                        const dados = JSON.parse(e.target.result);
+                        if (dados.pedidos && Array.isArray(dados.pedidos)) {
+                            this.pedidos = dados.pedidos;
+                            this.clientes = dados.clientes || [];
+                            this.salvarDados();
+                            alert('Backup restaurado com sucesso!');
+                            this.render();
+                        } else {
+                            alert('Arquivo de backup inválido!');
+                        }
+                    } catch (error) {
+                        alert('Erro ao ler arquivo de backup!');
+                    }
+                };
+                reader.readAsText(file);
+            }
+
+            gerarRelatorio() {
+                const [ano, mes] = this.mesRelatorio.split('-');
+                const pedidosDoMes = this.pedidos.filter(p => {
+                    const dataPedido = new Date(p.dataPedido);
+                    return dataPedido.getFullYear() === parseInt(ano) && 
+                           dataPedido.getMonth() === parseInt(mes) - 1;
+                });
+
+                const relatorio = {
+                    papelaria: { quantidade: 0, valor: 0 },
+                    mdf: { quantidade: 0, valor: 0 },
+                    sublimacao: { quantidade: 0, valor: 0 }
+                };
+
+                pedidosDoMes.forEach(pedido => {
+                    if (pedido.itens && Array.isArray(pedido.itens)) {
+                        pedido.itens.forEach(item => {
+                            if (item && item.categoria && item.valorUnitario && item.quantidade) {
+                                const categoria = item.categoria.toLowerCase().replace('ç', 'c');
+                                const valor = parseFloat(item.valorUnitario.toString().replace(',', '.')) * parseInt(item.quantidade);
+                                if (relatorio[categoria]) {
+                                    relatorio[categoria].quantidade += parseInt(item.quantidade);
+                                    relatorio[categoria].valor += valor;
+                                }
+                            }
+                        });
+                    }
+                });
+
+                const valorTotal = Object.values(relatorio).reduce((sum, cat) => sum + cat.valor, 0);
+                return { relatorio, valorTotal, pedidosDoMes: pedidosDoMes.length };
+            }
+
+            getPedidosFiltrados() {
+                return this.pedidos.filter(p => {
+                    if (!p) return false;
+                    const nomeMatch = p.clienteNome && p.clienteNome.toLowerCase().includes(this.filtro.toLowerCase());
+                    const telefoneMatch = p.clienteTelefone && p.clienteTelefone.includes(this.filtro);
+                    const produtoMatch = p.itens && Array.isArray(p.itens) && p.itens.some(item => 
+                        item && item.produto && item.produto.toLowerCase().includes(this.filtro.toLowerCase())
+                    );
+                    return nomeMatch || telefoneMatch || produtoMatch;
+                });
+            }
+
+            setupEventListeners() {
+                // Install prompt
+                let deferredPrompt;
+                window.addEventListener('beforeinstallprompt', (e) => {
+                    e.preventDefault();
+                    deferredPrompt = e;
+                    
+                    // Show install button
+                    const installBtn = document.getElementById('installBtn');
+                    if (installBtn) {
+                        installBtn.style.display = 'block';
+                        installBtn.onclick = () => {
+                            deferredPrompt.prompt();
+                            deferredPrompt.userChoice.then((choiceResult) => {
+                                if (choiceResult.outcome === 'accepted') {
+                                    console.log('User accepted the A2HS prompt');
+                                }
+                                deferredPrompt = null;
+                                installBtn.style.display = 'none';
+                            });
+                        };
+                    }
+                });
+            }
+
+            renderListaPrincipal() {
+                const pedidosFiltrados = this.getPedidosFiltrados();
+                
+                return `
+                    <div class="min-h-screen bg-gray-50 p-4">
+                        <div class="max-w-6xl mx-auto">
+                            <div class="bg-white rounded-lg shadow-md p-6">
+                                <div class="flex flex-wrap justify-between items-center mb-6 gap-4">
+                                    <h1 class="text-3xl font-bold text-gray-800">Gerenciamento de Pedidos</h1>
+                                    
+                                    <div class="flex flex-wrap gap-2">
+                                        <button id="installBtn" class="no-print" style="display:none;">
+                                            📱 Instalar App
+                                        </button>
+                                        <button onclick="sistema.mostrarFormulario = true; sistema.render()" class="flex items-center gap-2 px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600">
+                                            <i data-lucide="plus"></i>
+                                            Novo Pedido
+                                        </button>
+                                        
+                                        <button onclick="sistema.mostrarRelatorio = true; sistema.render()" class="flex items-center gap-2 px-4 py-2 bg-purple-500 text-white rounded-lg hover:bg-purple-600">
+                                            <i data-lucide="file-text"></i>
+                                            Relatório
+                                        </button>
+                                        
+                                        <button onclick="sistema.fazerBackup()" class="flex items-center gap-2 px-4 py-2 bg-green-500 text-white rounded-lg hover:bg-green-600">
+                                            <i data-lucide="download"></i>
+                                            Backup
+                                        </button>
+                                        
+                                        <label class="flex items-center gap-2 px-4 py-2 bg-orange-500 text-white rounded-lg hover:bg-orange-600 cursor-pointer">
+                                            <i data-lucide="upload"></i>
+                                            Restaurar
+                                            <input type="file" accept=".json" onchange="sistema.restaurarBackup(this.files[0])" class="hidden">
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <div class="mb-6">
+                                    <div class="relative">
+                                        <i data-lucide="search" class="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                                        <input
+                                            type="text"
+                                            placeholder="Buscar por cliente, telefone ou produto..."
+                                            value="${this.filtro}"
+                                            onkeyup="sistema.filtro = this.value; sistema.render()"
+                                            class="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
+                                        >
+                                    </div>
+                                </div>
+
+                                <div class="overflow-x-auto">
+                                    <table class="w-full table-auto">
+                                        <thead class="bg-gray-50">
+                                            <tr>
+                                                <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Cliente</th>
+                                                <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Produtos</th>
+                                                <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Valor</th>
+                                                <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+                                                <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Origem</th>
+                                                <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider no-print">Ações</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody class="bg-white divide-y divide-gray-200">
+                                            ${pedidosFiltrados.map(pedido => `
+                                                <tr class="hover:bg-gray-50">
+                                                    <td class="px-4 py-4 whitespace-nowrap">
+                                                        <div>
+                                                            <div class="text-sm font-medium text-gray-900">${pedido.clienteNome || ''}</div>
+                                                            <div class="text-sm text-gray-500">${pedido.clienteTelefone || ''}</div>
+                                                            <div class="text-xs text-gray-400">${new Date(pedido.dataPedido).toLocaleDateString()}</div>
+                                                        </div>
+                                                    </td>
+                                                    <td class="px-4 py-4">
+                                                        <div class="space-y-1">
+                                                            ${(pedido.itens || []).map(item => `
+                                                                <div class="text-sm">
+                                                                    <span class="font-medium">${item.produto || 'Produto não informado'}</span>
+                                                                    <span class="text-gray-500"> (Qtd: ${item.quantidade || 0})</span>
+                                                                    <div class="text-xs text-gray-400">${item.categoria || 'Sem categoria'}</div>
+                                                                </div>
+                                                            `).join('')}
+                                                        </div>
+                                                    </td>
+                                                    <td class="px-4 py-4 whitespace-nowrap">
+                                                        <div class="text-sm">
+                                                            <div class="font-medium">Total: R$ ${((pedido.valorTotal || 0).toFixed(2)).replace('.', ',')}</div>
+                                                            <div class="text-gray-500">Pago: R$ ${((pedido.valorPago || 0).toFixed(2)).replace('.', ',')}</div>
+                                                            <div class="text-gray-400">Restante: R$ ${(((pedido.valorTotal || 0) - (pedido.valorPago || 0)).toFixed(2)).replace('.', ',')}</div>
+                                                        </div>
+                                                    </td>
+                                                    <td class="px-4 py-4">
+                                                        <div class="space-y-2">
+                                                            <label class="flex items-center text-sm">
+                                                                <input
+                                                                    type="checkbox"
+                                                                    ${pedido.emProducao ? 'checked' : ''}
+                                                                    onchange="sistema.atualizarStatus('${pedido.id}', 'emProducao', this.checked)"
+                                                                    class="mr-2"
+                                                                >
+                                                                Em produção
+                                                            </label>
+                                                            <label class="flex items-center text-sm">
+                                                                <input
+                                                                    type="checkbox"
+                                                                    ${pedido.trabalhosProntos ? 'checked' : ''}
+                                                                    onchange="sistema.atualizarStatus('${pedido.id}', 'trabalhosProntos', this.checked)"
+                                                                    class="mr-2"
+                                                                >
+                                                                Trabalho pronto
+                                                            </label>
+                                                            <label class="flex items-center text-sm">
+                                                                <input
+                                                                    type="checkbox"
+                                                                    ${pedido.produtoRetirado ? 'checked' : ''}
+                                                                    onchange="sistema.atualizarStatus('${pedido.id}', 'produtoPago', this.checked)"
+                                                                    class="mr-2"
+                                                                >
+                                                                Produto pago
+                                                            </label>
+                                                        </div>
+                                                    </td>
+                                                    <td class="px-4 py-4 whitespace-nowrap">
+                                                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${
+                                                            pedido.origem === 'WhatsApp' ? 'bg-green-100 text-green-800' :
+                                                            pedido.origem === 'Messenger' ? 'bg-blue-100 text-blue-800' :
+                                                            'bg-purple-100 text-purple-800'
+                                                        }">
+                                                            ${pedido.origem}
+                                                        </span>
+                                                    </td>
+                                                    <td class="px-4 py-4 whitespace-nowrap no-print">
+                                                        <button
+                                                            onclick="sistema.excluirPedido('${pedido.id}')"
+                                                            class="text-red-600 hover:text-red-900"
+                                                        >
+                                                            <i data-lucide="trash-2"></i>
+                                                        </button>
+                                                    </td>
+                                                </tr>
+                                            `).join('')}
+                                        </tbody>
+                                    </table>
+                                </div>
+
+                                ${pedidosFiltrados.length === 0 ? `
+                                    <div class="text-center py-8 text-gray-500">
+                                        ${this.filtro ? 'Nenhum pedido encontrado com os critérios de busca.' : 'Nenhum pedido cadastrado ainda.'}
+                                    </div>
+                                ` : ''}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            renderFormulario() {
+                const valorTotal = this.calcularValorTotal(this.novoPedido.itens);
+                
+                return `
+                    <div class="min-h-screen bg-gray-50 p-4">
+                        <div class="max-w-2xl mx-auto">
+                            <div class="bg-white rounded-lg shadow-md p-6">
+                                <div class="flex justify-between items-center mb-6">
+                                    <h1 class="text-2xl font-bold text-gray-800">Novo Pedido</h1>
+                                    <button
+                                        onclick="sistema.mostrarFormulario = false; sistema.render()"
+                                        class="px-4 py-2 bg-gray-500 text-white rounded-lg hover:bg-gray-600"
+                                    >
+                                        Cancelar
+                                    </button>
+                                </div>
+
+                                <div class="space-y-4">
+                                    <div class="grid md:grid-cols-2 gap-4">
+                                        <div>
+                                            <label class="block text-sm font-medium text-gray-700 mb-1">
+                                                Nome do Cliente *
+                                            </label>
+                                            <input
+                                                type="text"
+                                                value="${this.novoPedido.clienteNome}"
+                                                onchange="sistema.novoPedido.clienteNome = this.value"
+                                                class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-500"
+                                                placeholder="Digite o nome do cliente"
+                                            >
+                                        </div>
+                                        
+                                        <div>
+                                            <label class="block text-sm font-medium text-gray-700 mb-1">
+                                                Telefone *
+                                            </label>
+                                            <input
+                                                type="text"
+                                                value="${this.novoPedido.clienteTelefone}"
+                                                onchange="sistema.novoPedido.clienteTelefone = this.value"
+                                                class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-500"
+                                                placeholder="(00) 00000-0000"
+                                            >
+                                        </div>
+                                    </div>
+
+                                    <div class="grid md:grid-cols-2 gap-4">
+                                        <div>
+                                            <label class="block text-sm font-medium text-gray-700 mb-1">
+                                                Origem do Pedido
+                                            </label>
+                                            <select
+                                                value="${this.novoPedido.origem}"
+                                                onchange="sistema.novoPedido.origem = this.value"
+                                                class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-500"
+                                            >
+                                                <option value="WhatsApp" ${this.novoPedido.origem === 'WhatsApp' ? 'selected' : ''}>WhatsApp</option>
+                                                <option value="Messenger" ${this.novoPedido.origem === 'Messenger' ? 'selected' : ''}>Messenger</option>
+                                                <option value="Instagram" ${this.novoPedido.origem === 'Instagram' ? 'selected' : ''}>Instagram</option>
+                                            </select>
+                                        </div>
+
+                                        <div>
+                                            <label class="block text-sm font-medium text-gray-700 mb-1">
+                                                Data do Pedido
+                                            </label>
+                                            <input
+                                                type="date"
+                                                value="${this.novoPedido.dataPedido}"
+                                                onchange="sistema.novoPedido.dataPedido = this.value"
+                                                class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-500"
+                                            >
+                                        </div>
+                                    </div>
+
+                                    <div>
+                                        <div class="flex justify-between items-center mb-2">
+                                            <label class="block text-sm font-medium text-gray-700">
+                                                Itens do Pedido
+                                            </label>
+                                            <button
+                                                onclick="sistema.adicionarItem()"
+                                                class="flex items-center gap-1 px-3 py-1 bg-green-500 text-white rounded-lg hover:bg-green-600 text-sm"
+                                            >
+                                                <i data-lucide="plus"></i>
+                                                Adicionar Item
+                                            </button>
+                                        </div>
+
+                                        ${this.novoPedido.itens.map((item, index) => `
+                                            <div class="border border-gray-200 rounded-lg p-4 mb-3">
+                                                <div class="flex justify-between items-center mb-2">
+                                                    <span class="text-sm font-medium text-gray-700">Item ${index + 1}</span>
+                                                    ${this.novoPedido.itens.length > 1 ? `
+                                                        <button
+                                                            onclick="sistema.removerItem(${index})"
+                                                            class="text-red-500 hover:text-red-700"
+                                                        >
+                                                            <i data-lucide="trash-2"></i>
+                                                        </button>
+                                                    ` : ''}
+                                                </div>
+
+                                                <div class="grid md:grid-cols-2 gap-3 mb-3">
+                                                    <input
+                                                        type="text"
+                                                        placeholder="Nome do produto"
+                                                        value="${item.produto}"
+                                                        onchange="sistema.atualizarItem(${index}, 'produto', this.value)"
+                                                        class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-500"
+                                                    >
+                                                    
+                                                    <select
+                                                        value="${item.categoria}"
+                                                        onchange="sistema.atualizarItem(${index}, 'categoria', this.value)"
+                                                        class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-500"
+                                                    >
+                                                        <option value="Papelaria" ${item.categoria === 'Papelaria' ? 'selected' : ''}>Papelaria</option>
+                                                        <option value="MDF" ${item.categoria === 'MDF' ? 'selected' : ''}>MDF</option>
+                                                        <option value="Sublimação" ${item.categoria === 'Sublimação' ? 'selected' : ''}>Sublimação</option>
+                                                    </select>
+                                                </div>
+
+                                                <div class="grid md:grid-cols-3 gap-3">
+                                                    <input
+                                                        type="number"
+                                                        placeholder="Quantidade"
+                                                        value="${item.quantidade}"
+                                                        onchange="sistema.atualizarItem(${index}, 'quantidade', parseInt(this.value) || 1)"
+                                                        class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-500"
+                                                        min="1"
+                                                    >
+                                                    
+                                                    <input
+                                                        type="text"
+                                                        placeholder="Valor unitário"
+                                                        value="${item.valorUnitario}"
+                                                        onchange="let valor = this.value.replace(/[^\\d,]/g, ''); const virgulas = valor.match(/,/g); if (virgulas && virgulas.length > 1) { valor = valor.replace(/,(?=.*,)/g, ''); } sistema.atualizarItem(${index}, 'valorUnitario', valor)"
+                                                        class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-500"
+                                                    >
+                                                    
+                                                    <div class="flex items-center px-3 py-2 bg-gray-100 rounded-lg">
+                                                        <span class="text-sm text-gray-600">
+                                                            Total: R$ ${this.formatarValor((parseFloat(item.valorUnitario.toString().replace(',', '.')) || 0) * (item.quantidade || 0))}
+                                                        </span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        `).join('')}
+                                    </div>
+
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-1">
+                                            Valor Pago até o Momento
+                                        </label>
+                                        <input
+                                            type="text"
+                                            value="${this.novoPedido.valorPago}"
+                                            onchange="let valor = this.value.replace(/[^\\d,]/g, ''); const virgulas = valor.match(/,/g); if (virgulas && virgulas.length > 1) { valor = valor.replace(/,(?=.*,)/g, ''); } sistema.novoPedido.valorPago = valor"
+                                            class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-500"
+                                            placeholder="0,00"
+                                        >
+                                    </div>
+
+                                    <div class="bg-gray-100 p-4 rounded-lg">
+                                        <h3 class="font-semibold text-gray-800 mb-2">Valor Total do Pedido:</h3>
+                                        <p class="text-xl font-bold text-blue-600">
+                                            R$ ${this.formatarValor(valorTotal)}
+                                        </p>
+                                    </div>
+
+                                    <div class="flex justify-end gap-3">
+                                        <button
+                                            onclick="sistema.mostrarFormulario = false; sistema.render()"
+                                            class="px-6 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50"
+                                        >
+                                            Cancelar
+                                        </button>
+                                        <button
+                                            onclick="sistema.salvarPedido()"
+                                            class="px-6 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600"
+                                        >
+                                            Salvar Pedido
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            renderRelatorio() {
+                const { relatorio, valorTotal, pedidosDoMes } = this.gerarRelatorio();
+                
+                return `
+                    <div class="min-h-screen bg-gray-50 p-4">
+                        <div class="max-w-4xl mx-auto">
+                            <div class="bg-white rounded-lg shadow-md p-6">
+                                <div class="flex justify-between items-center mb-6">
+                                    <h1 class="text-2xl font-bold text-gray-800">Relatório Mensal</h1>
+                                    <div class="flex gap-2">
+                                        <button onclick="window.print()" class="no-print px-4 py-2 bg-green-500 text-white rounded-lg hover:bg-green-600">
+                                            <i data-lucide="printer"></i> Imprimir
+                                        </button>
+                                        <button
+                                            onclick="sistema.mostrarRelatorio = false; sistema.render()"
+                                            class="no-print px-4 py-2 bg-gray-500 text-white rounded-lg hover:bg-gray-600"
+                                        >
+                                            Voltar
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="mb-4 no-print">
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">
+                                        Mês do Relatório:
+                                    </label>
+                                    <input
+                                        type="month"
+                                        value="${this.mesRelatorio}"
+                                        onchange="sistema.mesRelatorio = this.value; sistema.render()"
+                                        class="border border-gray-300 rounded-lg px-3 py-2"
+                                    >
+                                </div>
+
+                                <div class="grid md:grid-cols-3 gap-6">
+                                    <div class="bg-blue-50 p-4 rounded-lg">
+                                        <h3 class="font-semibold text-blue-800 mb-2">Papelaria</h3>
+                                        <p class="text-sm text-gray-600">Quantidade: ${relatorio.papelaria.quantidade}</p>
+                                        <p class="text-lg font-bold text-blue-800">R$ ${relatorio.papelaria.valor.toFixed(2).replace('.', ',')}</p>
+                                    </div>
+                                    
+                                    <div class="bg-green-50 p-4 rounded-lg">
+                                        <h3 class="font-semibold text-green-800 mb-2">MDF</h3>
+                                        <p class="text-sm text-gray-600">Quantidade: ${relatorio.mdf.quantidade}</p>
+                                        <p class="text-lg font-bold text-green-800">R$ ${relatorio.mdf.valor.toFixed(2).replace('.', ',')}</p>
+                                    </div>
+                                    
+                                    <div class="bg-purple-50 p-4 rounded-lg">
+                                        <h3 class="font-semibold text-purple-800 mb-2">Sublimação</h3>
+                                        <p class="text-sm text-gray-600">Quantidade: ${relatorio.sublimacao.quantidade}</p>
+                                        <p class="text-lg font-bold text-purple-800">R$ ${relatorio.sublimacao.valor.toFixed(2).replace('.', ',')}</p>
+                                    </div>
+                                </div>
+
+                                <div class="mt-6 bg-gray-100 p-4 rounded-lg">
+                                    <h3 class="font-semibold text-gray-800 mb-2">Resumo do Mês</h3>
+                                    <p class="text-sm text-gray-600">Total de Pedidos: ${pedidosDoMes}</p>
+                                    <p class="text-xl font-bold text-gray-800">Valor Total: R$ ${valorTotal.toFixed(2).replace('.', ',')}</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            render() {
+                let content;
+                
+                if (this.mostrarRelatorio) {
+                    content = this.renderRelatorio();
+                } else if (this.mostrarFormulario) {
+                    content = this.renderFormulario();
+                } else {
+                    content = this.renderListaPrincipal();
+                }
+
+                document.getElementById('app').innerHTML = content;
+                
+                // Re-initialize Lucide icons
+                if (typeof lucide !== 'undefined') {
+                    lucide.createIcons();
+                }
+            }
+        }
+
+        // Initialize the system
+        let sistema;
+        window.addEventListener('load', () => {
+            sistema = new SistemaPedidos();
+        });
+    </script>
+</body>
+</html>oRetirado', this.checked)"
+                                                                    class="mr-2"
+                                                                >
+                                                                Produto retirado
+                                                            </label>
+                                                            <label class="flex items-center text-sm">
+                                                                <input
+                                                                    type="checkbox"
+                                                                    ${pedido.produtoPago ? 'checked' : ''}
+                                                                    onchange="sistema.atualizarStatus('${pedido.id}', 'produt
